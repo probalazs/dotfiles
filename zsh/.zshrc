@@ -9,3 +9,37 @@ setopt HIST_IGNORE_ALL_DUPS   # running a command again removes its older copy
 setopt HIST_IGNORE_SPACE      # a command starting with a space is not saved
 setopt HIST_REDUCE_BLANKS     # strip extra spaces before saving
 setopt HIST_VERIFY            # !! and friends expand first; Enter again to run
+
+# ─── Completion ───────────────────────────────────────────
+autoload -Uz compinit
+compinit
+
+zstyle ':completion:*' menu select                              # arrow keys move through the matches
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'       # case-insensitive: doc<Tab> → Documents
+zstyle ':completion:*' group-name ''                             # group matches by type
+zstyle ':completion:*:descriptions' format '%F{yellow}-- %d --%f' # heading for each group
+zstyle ':completion:*' list-colors ''                            # coloured file lists
+zstyle ':completion:*' use-cache on                              # cache slow completions
+zstyle ':completion:*' cache-path "$HOME/.cache/zsh/zcompcache"
+
+# ─── Key bindings ─────────────────────────────────────────
+bindkey -e        # emacs-style keys. Set explicitly: if $EDITOR contains "vi", zsh switches to vi mode on its own
+
+# ↑ / ↓ search history for what you've already typed: "git" + ↑ cycles through git commands only
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey '^[[A' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search
+
+# Option + ← / →  move by word (needs macos-option-as-alt in Ghostty)
+bindkey '^[[1;3D' backward-word
+bindkey '^[[1;3C' forward-word
+
+# Ctrl-X Ctrl-E: open the current command in your editor; save and close to put it back
+autoload -Uz edit-command-line
+zle -N edit-command-line
+bindkey '^X^E' edit-command-line
+
+# Ctrl-W / Option-Backspace stop at "/", so they delete one path segment, not the whole path
+WORDCHARS='*?_-.[]~=&;!#$%^(){}<>'
