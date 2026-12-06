@@ -1,0 +1,38 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true        # empty line between commands
+command_timeout = 500     # ms; a module slower than this is skipped
+
+# Only the modules listed here appear. `\` at a line end joins lines.
+format = """
+$directory\
+$git_branch\
+$git_status\
+$git_state\
+$c\
+$golang\
+$nodejs\
+$python\
+$rust\
+$terraform\
+$cmd_duration\
+$line_break\
+$character"""
+
+[directory]
+truncation_length = 3     # show at most 3 folders
+truncate_to_repo = true   # inside a git repo, start the path at the repo root
+
+[git_branch]
+format = '[$symbol$branch]($style) '
+
+[git_status]
+format = '([\[$all_status$ahead_behind\]]($style) )'
+
+[cmd_duration]
+min_time = 2000           # only show if the command took over 2 s
+format = '[took $duration]($style) '
+
+[character]
+success_symbol = '[❯](bold green)'   # last command succeeded
+error_symbol = '[❯](bold red)'       # last command failed

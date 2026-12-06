@@ -61,6 +61,7 @@ alias reload='exec zsh'    # restart the shell after editing config
 alias paths='print -l $path'
 alias bcd='builtin cd'
 alias bb="brew bundle"
+alias se="starship explain"
 
 # ─── fzf ──────────────────────────────────────────────────
 if (( $+commands[fzf] )); then
@@ -81,6 +82,11 @@ ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'         # colour 8 = grey in most themes
 _zas=$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 [[ -r $_zas ]] && source $_zas
 unset _zas
+
+# ─── Starship prompt ──────────────────────────────────────
+if (( $+commands[starship] )); then
+  eval "$(starship init zsh)"
+fi
 
 # ─── zsh-syntax-highlighting (MUST stay last) ─────────────
 ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets)   # main = commands/args, brackets = matching pairs
