@@ -49,3 +49,12 @@ setopt AUTO_CD             # type a folder name to cd into it: `..`, `Sources`
 setopt AUTO_PUSHD          # every cd remembers where you came from
 setopt PUSHD_IGNORE_DUPS   # ...without remembering the same folder twice
 setopt PUSHD_SILENT        # ...and without printing the list each time
+
+# ─── Aliases ──────────────────────────────────────────────
+alias c='clear'           
+alias l='ls -G'           # -G = colours in macOS's BSD ls
+alias ll='ls -lAhG'         # long format, hidden files (not . and ..), human-readable sizes
+alias la='ls -AG'
+alias ...='cd ../..'       # `..` is covered by AUTO_CD, but `...` isn't a real folder
+alias reload='exec zsh'    # restart the shell after editing config
+alias paths='print -l $path'
