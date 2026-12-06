@@ -1,0 +1,4 @@
+# One flag per line
+--smart-case
+--hidden
+--glob=!.git/

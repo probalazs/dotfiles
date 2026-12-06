@@ -18,3 +18,7 @@ brew "starship"
 brew "eza"
 # cat with syntax highlighting; powers fzf previews
 brew "bat"
+# find replacement: simple syntax, respects .gitignore
+brew "fd"
+# grep -r replacement: fast code search, respects .gitignore
+brew "ripgrep"

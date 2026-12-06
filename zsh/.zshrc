@@ -114,3 +114,14 @@ if (( $+commands[bat] )); then
   # man pages in colour, through bat
   export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 fi
+
+# ─── fd (also feeds fzf) ──────────────────────────────────
+if (( $+commands[fd] )); then
+  export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
+  export FZF_CTRL_T_COMMAND='fd --hidden --follow --exclude .git'
+  export FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'
+
+  # Used by ** completion
+  _fzf_compgen_path() { fd --hidden --follow --exclude .git . "$1" }
+  _fzf_compgen_dir()  { fd --type d --hidden --follow --exclude .git . "$1" }
+fi
