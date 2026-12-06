@@ -22,6 +22,14 @@ zstyle ':completion:*' list-colors ''                            # coloured file
 zstyle ':completion:*' use-cache on                              # cache slow completions
 zstyle ':completion:*' cache-path "$HOME/.cache/zsh/zcompcache"
 
+# fzf-tab settings (read when the plugin loads)
+zstyle ':fzf-tab:*' use-fzf-default-opts yes
+zstyle ':fzf-tab:*' switch-group '<' '>'
+zstyle ':completion:*:git-checkout:*' sort false
+zstyle ':fzf-tab:complete:(cd|z):*' fzf-preview 'eza -1 --color=always $realpath'
+zstyle ':fzf-tab:complete:(nvim|code|cat|bat|less):*' fzf-preview \
+  'if [ -d $realpath ]; then eza -1 --color=always $realpath; else bat --color=always --style=numbers --line-range=:200 $realpath; fi
+
 # ─── Key bindings ─────────────────────────────────────────
 bindkey -e        # emacs-style keys. Set explicitly: if $EDITOR contains "vi", zsh switches to vi mode on its own
 
@@ -87,25 +95,14 @@ ZSH_AUTOSUGGEST_STRATEGY=(history completion)  # try history first, then Tab com
 ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=30             # no suggestions for long lines (e.g. pasted text)
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'         # colour 8 = grey in most themes
 
-_zas=$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-[[ -r $_zas ]] && source $_zas
-unset _zas
-
 # ─── Starship prompt ──────────────────────────────────────
 if (( $+commands[starship] )); then
   eval "$(starship init zsh)"
 fi
 
-# ─── zsh-syntax-highlighting (MUST stay last) ─────────────
+# ─── zsh-syntax-highlighting ─────────────
 ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets)   # main = commands/args, brackets = matching pairs
 ZSH_HIGHLIGHT_MAXLENGTH=512                  # skip highlighting very long lines (pastes)
-
-_zsh_hl=$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-if [[ -r $_zsh_hl ]]; then
-  source $_zsh_hl
-  ZSH_HIGHLIGHT_STYLES[comment]='fg=8'       # comments grey (default is hard to read)
-fi
-unset _zsh_hl
 
 # ─── bat ──────────────────────────────────────────────────
 if (( $+commands[bat] )); then
@@ -138,3 +135,10 @@ rgf() {
   line=${rest%%:*}
   code -g "$file:$line"
 }
+
+# ─── Plugins via antidote (MUST stay last) ────────────────
+source $HOMEBREW_PREFIX/opt/antidote/share/antidote/antidote.zsh
+antidote load
+
+# needs the plugin loaded: the styles array is created by syntax-highlighting
+ZSH_HIGHLIGHT_STYLES[comment]='fg=8'

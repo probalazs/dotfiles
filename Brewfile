@@ -8,10 +8,6 @@ brew "stow"
 brew "fzf"
 # Smarter cd: jumps to frequently used folders by partial name
 brew "zoxide"
-# Grey suggestions from history as you type
-brew "zsh-autosuggestions"
-# Colours the command line as you type: red = unknown command
-brew "zsh-syntax-highlighting"
 # Prompt: folder, git status, language versions, command duration
 brew "starship"
 # ls replacement: colours, git column, tree view
@@ -22,5 +18,7 @@ brew "bat"
 brew "fd"
 # grep -r replacement: fast code search, respects .gitignore
 brew "ripgrep"
-
+# newer git version
 brew "git"
+# zsh plugin manager: installs/updates plugins listed in ~/.zsh_plugins.txt
+brew "antidote"

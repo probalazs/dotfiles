@@ -1,0 +1,4 @@
+# Order matters: fzf-tab before anything that wraps widgets; highlighting last
+Aloxaf/fzf-tab
+zsh-users/zsh-autosuggestions
+zsh-users/zsh-syntax-highlighting
