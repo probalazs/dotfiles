@@ -22,3 +22,20 @@ brew "ripgrep"
 brew "git"
 # zsh plugin manager: installs/updates plugins listed in ~/.zsh_plugins.txt
 brew "antidote"
+# ─── CLI extras ──────────────────────────────────────────
+# Query and reshape JSON
+brew "jq"
+# jq for YAML / TOML / JSON
+brew "yq"
+# Short example-based help pages: `tldr <command>`
+brew "tlrc"
+# Interactive system monitor: CPU, memory, disk, network, processes
+brew "btop"
+# Benchmark commands with warmup and statistics
+brew "hyperfine"
+# Postgres client with autocomplete and highlighting
+brew "pgcli"
+# GitHub from the terminal: PRs, issues, repos
+brew "gh"
+# Friendly HTTP client
+brew "xh"
