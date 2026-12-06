@@ -70,3 +70,12 @@ export FZF_DEFAULT_OPTS='--height 40% --layout=reverse --border'
 if (( $+commands[zoxide] )); then
   eval "$(zoxide init zsh --cmd cd)"
 fi
+
+# ─── zsh-autosuggestions ──────────────────────────────────
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)  # try history first, then Tab completion
+ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=30             # no suggestions for long lines (e.g. pasted text)
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'         # colour 8 = grey in most themes
+
+_zas=$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+[[ -r $_zas ]] && source $_zas
+unset _zas

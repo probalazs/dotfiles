@@ -8,3 +8,5 @@ brew "stow"
 brew "fzf"
 # Smarter cd: jumps to frequently used folders by partial name
 brew "zoxide"
+# Grey suggestions from history as you type
+brew "zsh-autosuggestions"
