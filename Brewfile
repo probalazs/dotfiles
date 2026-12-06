@@ -10,3 +10,5 @@ brew "fzf"
 brew "zoxide"
 # Grey suggestions from history as you type
 brew "zsh-autosuggestions"
+# Colours the command line as you type: red = unknown command
+brew "zsh-syntax-highlighting"

@@ -49,6 +49,7 @@ setopt AUTO_CD             # type a folder name to cd into it: `..`, `Sources`
 setopt AUTO_PUSHD          # every cd remembers where you came from
 setopt PUSHD_IGNORE_DUPS   # ...without remembering the same folder twice
 setopt PUSHD_SILENT        # ...and without printing the list each time
+setopt INTERACTIVE_COMMENTS   # allow `# comments` on the command line, like in scripts
 
 # ─── Aliases ──────────────────────────────────────────────
 alias c='clear'           
@@ -59,6 +60,7 @@ alias ...='cd ../..'       # `..` is covered by AUTO_CD, but `...` isn't a real 
 alias reload='exec zsh'    # restart the shell after editing config
 alias paths='print -l $path'
 alias bcd='builtin cd'
+alias bb="brew bundle"
 
 # ─── fzf ──────────────────────────────────────────────────
 if (( $+commands[fzf] )); then
@@ -79,3 +81,14 @@ ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'         # colour 8 = grey in most themes
 _zas=$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 [[ -r $_zas ]] && source $_zas
 unset _zas
+
+# ─── zsh-syntax-highlighting (MUST stay last) ─────────────
+ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets)   # main = commands/args, brackets = matching pairs
+ZSH_HIGHLIGHT_MAXLENGTH=512                  # skip highlighting very long lines (pastes)
+
+_zsh_hl=$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+if [[ -r $_zsh_hl ]]; then
+  source $_zsh_hl
+  ZSH_HIGHLIGHT_STYLES[comment]='fg=8'       # comments grey (default is hard to read)
+fi
+unset _zsh_hl
