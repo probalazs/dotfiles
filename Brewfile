@@ -24,6 +24,8 @@ brew "git"
 brew "antidote"
 # Per-project versions of node, python, terraform, go... (replaces nvm/pyenv/tfenv)
 brew "mise"
+# neovim
+brew "nvim"
 # ─── CLI extras ──────────────────────────────────────────
 # Query and reshape JSON
 brew "jq"
