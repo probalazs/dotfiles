@@ -125,3 +125,16 @@ if (( $+commands[fd] )); then
   _fzf_compgen_path() { fd --hidden --follow --exclude .git . "$1" }
   _fzf_compgen_dir()  { fd --type d --hidden --follow --exclude .git . "$1" }
 fi
+
+# rgf pattern: search with ripgrep, pick a match in fzf, open it in VS Code at that line
+rgf() {
+  local hit file rest line
+  hit=$(rg --line-number --no-heading --color=always "$@" |
+        fzf --ansi --delimiter : \
+            --preview 'bat --color=always --highlight-line {2} {1}' \
+            --preview-window '+{2}-10') || return
+  file=${hit%%:*}
+  rest=${hit#*:}
+  line=${rest%%:*}
+  code -g "$file:$line"
+}
