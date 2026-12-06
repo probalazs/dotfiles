@@ -6,3 +6,5 @@ cask "ghostty"
 brew "stow"
 # Fuzzy finder: Ctrl-R history, Ctrl-T files, Alt-C dirs
 brew "fzf"
+# Smarter cd: jumps to frequently used folders by partial name
+brew "zoxide"

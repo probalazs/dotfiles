@@ -58,9 +58,15 @@ alias la='ls -AG'
 alias ...='cd ../..'       # `..` is covered by AUTO_CD, but `...` isn't a real folder
 alias reload='exec zsh'    # restart the shell after editing config
 alias paths='print -l $path'
+alias bcd='builtin cd'
 
 # ─── fzf ──────────────────────────────────────────────────
 if (( $+commands[fzf] )); then
   source <(fzf --zsh)
 fi
 export FZF_DEFAULT_OPTS='--height 40% --layout=reverse --border'
+
+# ─── zoxide ───────────────────────────────────────────────
+if (( $+commands[zoxide] )); then
+  eval "$(zoxide init zsh --cmd cd)"
+fi
