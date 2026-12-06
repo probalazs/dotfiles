@@ -14,3 +14,5 @@ brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 # Prompt: folder, git status, language versions, command duration
 brew "starship"
+# ls replacement: colours, git column, tree view
+brew "eza"

@@ -53,15 +53,23 @@ setopt INTERACTIVE_COMMENTS   # allow `# comments` on the command line, like in 
 
 # ─── Aliases ──────────────────────────────────────────────
 alias c='clear'           
-alias l='ls -G'           # -G = colours in macOS's BSD ls
-alias ll='ls -lAhG'         # long format, hidden files (not . and ..), human-readable sizes
-alias la='ls -AG'
 alias ...='cd ../..'       # `..` is covered by AUTO_CD, but `...` isn't a real folder
 alias reload='exec zsh'    # restart the shell after editing config
 alias paths='print -l $path'
 alias bcd='builtin cd'
 alias bb="brew bundle"
 alias se="starship explain"
+
+# ─── Listing ──────────────────────────────────────────────
+alias ls='ls -G'   # real BSD ls, with colours
+
+if (( $+commands[eza] )); then
+  alias l='eza --group-directories-first --icons=auto'
+  alias ll='eza -la --git --header --group-directories-first --time-style=relative --icons=auto'
+  alias lt='eza --tree --level=2 --git-ignore --icons=auto'
+else
+  alias ll='ls -lAh'
+fi
 
 # ─── fzf ──────────────────────────────────────────────────
 if (( $+commands[fzf] )); then
@@ -98,3 +106,4 @@ if [[ -r $_zsh_hl ]]; then
   ZSH_HIGHLIGHT_STYLES[comment]='fg=8'       # comments grey (default is hard to read)
 fi
 unset _zsh_hl
+
