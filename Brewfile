@@ -16,3 +16,5 @@ brew "zsh-syntax-highlighting"
 brew "starship"
 # ls replacement: colours, git column, tree view
 brew "eza"
+# cat with syntax highlighting; powers fzf previews
+brew "bat"

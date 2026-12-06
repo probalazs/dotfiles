@@ -107,3 +107,10 @@ if [[ -r $_zsh_hl ]]; then
 fi
 unset _zsh_hl
 
+# ─── bat ──────────────────────────────────────────────────
+if (( $+commands[bat] )); then
+  # fzf Ctrl-T: preview the selected file
+  export FZF_CTRL_T_OPTS="--preview 'if [ -d {} ]; then eza --tree --level=2 --color=always {}; else bat --color=always --style=numbers --line-range=:300 {}; fi'"
+  # man pages in colour, through bat
+  export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+fi

@@ -1,0 +1,3 @@
+# Each line is a command-line flag bat applies by default
+--theme="ansi"
+--style="numbers,changes,header"
