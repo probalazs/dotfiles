@@ -43,3 +43,9 @@ bindkey '^X^E' edit-command-line
 
 # Ctrl-W / Option-Backspace stop at "/", so they delete one path segment, not the whole path
 WORDCHARS='*?_-.[]~=&;!#$%^(){}<>'
+
+# ─── Directory navigation ─────────────────────────────────
+setopt AUTO_CD             # type a folder name to cd into it: `..`, `Sources`
+setopt AUTO_PUSHD          # every cd remembers where you came from
+setopt PUSHD_IGNORE_DUPS   # ...without remembering the same folder twice
+setopt PUSHD_SILENT        # ...and without printing the list each time
