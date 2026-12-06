@@ -18,3 +18,6 @@ export RIPGREP_CONFIG_PATH="$HOME/.config/ripgrep/config"
 _vscode="/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
 [[ -d $_vscode ]] && path+=("$_vscode")
 unset _vscode
+
+# Machine-specific environment, not in the repo (work variables, extra PATH entries)
+[[ -r ~/.zprofile.local ]] && source ~/.zprofile.local
