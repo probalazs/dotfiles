@@ -26,3 +26,7 @@
 [alias]
     st = status -sb
     lg = log --oneline --graph --decorate -20
+
+# Machine-specific overrides, not in the repo. Ignored if the file doesn't exist.
+[include]
+    path = ~/.config/git/local
