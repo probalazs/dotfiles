@@ -22,3 +22,5 @@ brew "bat"
 brew "fd"
 # grep -r replacement: fast code search, respects .gitignore
 brew "ripgrep"
+
+brew "git"

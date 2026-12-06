@@ -1,0 +1,28 @@
+[user]
+    name = Balazs Prokics
+    email = probalazs@nyenyere.eu
+
+[init]
+    defaultBranch = main      # new repos start on "main", not "master"
+
+[pull]
+    rebase = true             # pull = fetch + rebase your local commits on top, no merge commits
+
+[rebase]
+    autoStash = true          # stash uncommitted changes before rebasing, restore after
+
+[push]
+    autoSetupRemote = true    # first push of a new branch: no need for `-u origin <branch>`
+
+[fetch]
+    prune = true              # remove local references to branches deleted on the remote
+
+[merge]
+    conflictStyle = zdiff3    # conflicts also show the original version
+
+[diff]
+    algorithm = histogram     # usually cleaner diffs than the default
+
+[alias]
+    st = status -sb
+    lg = log --oneline --graph --decorate -20
