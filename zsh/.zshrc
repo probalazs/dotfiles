@@ -136,6 +136,11 @@ rgf() {
   code -g "$file:$line"
 }
 
+# ─── mise ─────────────────────────────────────────────────
+if (( $+commands[mise] )); then
+  eval "$(mise activate zsh)"
+fi
+
 # ─── Plugins via antidote (MUST stay last) ────────────────
 source $HOMEBREW_PREFIX/opt/antidote/share/antidote/antidote.zsh
 antidote load

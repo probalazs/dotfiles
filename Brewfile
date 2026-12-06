@@ -22,6 +22,8 @@ brew "ripgrep"
 brew "git"
 # zsh plugin manager: installs/updates plugins listed in ~/.zsh_plugins.txt
 brew "antidote"
+# Per-project versions of node, python, terraform, go... (replaces nvm/pyenv/tfenv)
+brew "mise"
 # ─── CLI extras ──────────────────────────────────────────
 # Query and reshape JSON
 brew "jq"

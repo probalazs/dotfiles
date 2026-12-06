@@ -1,0 +1,8 @@
+# Versions used everywhere unless a project says otherwise
+[tools]
+node = "lts"
+python = "3.13"
+
+[settings]
+# Also read .nvmrc / .python-version files that projects already have
+idiomatic_version_file_enable_tools = ["node", "python"]

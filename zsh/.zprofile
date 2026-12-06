@@ -6,7 +6,11 @@ eval "$(/opt/homebrew/bin/brew shellenv zsh)"
 
 # Personal scripts and tools (pipx, uv, etc. install here)
 typeset -U path
-path=("$HOME/.local/bin" $path)
+path=(
+  "$HOME/.local/share/mise/shims"   # mise, for non-interactive programs (VS Code, scripts)
+  "$HOME/.local/bin"                # personal scripts and tools
+  $path
+)
 
 export RIPGREP_CONFIG_PATH="$HOME/.config/ripgrep/config"
 
