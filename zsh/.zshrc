@@ -67,6 +67,7 @@ alias paths='print -l $path'
 alias bcd='builtin cd'
 alias bb="brew bundle"
 alias se="starship explain"
+alias h="cd ~"
 
 ###### Listing ######
 alias ls='ls -G'   # real BSD ls, with colours
