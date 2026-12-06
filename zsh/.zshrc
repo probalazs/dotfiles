@@ -1,4 +1,4 @@
-# ─── History ──────────────────────────────────────────────
+###### History ######
 HISTFILE=$HOME/.zsh_history
 HISTSIZE=100000           # lines kept in memory
 SAVEHIST=100000           # lines saved to the file
@@ -10,7 +10,7 @@ setopt HIST_IGNORE_SPACE      # a command starting with a space is not saved
 setopt HIST_REDUCE_BLANKS     # strip extra spaces before saving
 setopt HIST_VERIFY            # !! and friends expand first; Enter again to run
 
-# ─── Completion ───────────────────────────────────────────
+###### Completion ######
 autoload -Uz compinit
 compinit
 
@@ -30,7 +30,7 @@ zstyle ':fzf-tab:complete:(cd|z):*' fzf-preview 'eza -1 --color=always $realpath
 zstyle ':fzf-tab:complete:(nvim|code|cat|bat|less):*' fzf-preview \
   'if [ -d $realpath ]; then eza -1 --color=always $realpath; else bat --color=always --style=numbers --line-range=:200 $realpath; fi
 
-# ─── Key bindings ─────────────────────────────────────────
+###### Key bindings ######
 bindkey -e        # emacs-style keys. Set explicitly: if $EDITOR contains "vi", zsh switches to vi mode on its own
 
 # ↑ / ↓ search history for what you've already typed: "git" + ↑ cycles through git commands only
@@ -52,14 +52,14 @@ bindkey '^X^E' edit-command-line
 # Ctrl-W / Option-Backspace stop at "/", so they delete one path segment, not the whole path
 WORDCHARS='*?_-.[]~=&;!#$%^(){}<>'
 
-# ─── Directory navigation ─────────────────────────────────
+###### Directory navigation ######
 setopt AUTO_CD             # type a folder name to cd into it: `..`, `Sources`
 setopt AUTO_PUSHD          # every cd remembers where you came from
 setopt PUSHD_IGNORE_DUPS   # ...without remembering the same folder twice
 setopt PUSHD_SILENT        # ...and without printing the list each time
 setopt INTERACTIVE_COMMENTS   # allow `# comments` on the command line, like in scripts
 
-# ─── Aliases ──────────────────────────────────────────────
+###### Aliases ######
 alias c='clear'           
 alias ...='cd ../..'       # `..` is covered by AUTO_CD, but `...` isn't a real folder
 alias reload='exec zsh'    # restart the shell after editing config
@@ -68,7 +68,7 @@ alias bcd='builtin cd'
 alias bb="brew bundle"
 alias se="starship explain"
 
-# ─── Listing ──────────────────────────────────────────────
+###### Listing ######
 alias ls='ls -G'   # real BSD ls, with colours
 
 if (( $+commands[eza] )); then
@@ -79,32 +79,32 @@ else
   alias ll='ls -lAh'
 fi
 
-# ─── fzf ──────────────────────────────────────────────────
+###### fzf ######
 if (( $+commands[fzf] )); then
   source <(fzf --zsh)
 fi
 export FZF_DEFAULT_OPTS='--height 40% --layout=reverse --border'
 
-# ─── zoxide ───────────────────────────────────────────────
+###### zoxide ######
 if (( $+commands[zoxide] )); then
   eval "$(zoxide init zsh --cmd cd)"
 fi
 
-# ─── zsh-autosuggestions ──────────────────────────────────
+###### zsh-autosuggestions ######
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)  # try history first, then Tab completion
 ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=30             # no suggestions for long lines (e.g. pasted text)
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'         # colour 8 = grey in most themes
 
-# ─── Starship prompt ──────────────────────────────────────
+###### Starship prompt ######
 if (( $+commands[starship] )); then
   eval "$(starship init zsh)"
 fi
 
-# ─── zsh-syntax-highlighting ─────────────
+###### zsh-syntax-highlighting ######
 ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets)   # main = commands/args, brackets = matching pairs
 ZSH_HIGHLIGHT_MAXLENGTH=512                  # skip highlighting very long lines (pastes)
 
-# ─── bat ──────────────────────────────────────────────────
+###### bat ######
 if (( $+commands[bat] )); then
   # fzf Ctrl-T: preview the selected file
   export FZF_CTRL_T_OPTS="--preview 'if [ -d {} ]; then eza --tree --level=2 --color=always {}; else bat --color=always --style=numbers --line-range=:300 {}; fi'"
@@ -112,7 +112,7 @@ if (( $+commands[bat] )); then
   export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 fi
 
-# ─── fd (also feeds fzf) ──────────────────────────────────
+###### fd (also feeds fzf) ######
 if (( $+commands[fd] )); then
   export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
   export FZF_CTRL_T_COMMAND='fd --hidden --follow --exclude .git'
@@ -136,12 +136,15 @@ rgf() {
   code -g "$file:$line"
 }
 
-# ─── mise ─────────────────────────────────────────────────
+###### mise ######
 if (( $+commands[mise] )); then
   eval "$(mise activate zsh)"
 fi
 
-# ─── Plugins via antidote (MUST stay last) ────────────────
+###### local ######
+[[ -r ~/.zshrc.local ]] && source ~/.zshrc.local
+
+###### Plugins via antidote (MUST stay last) ######
 source $HOMEBREW_PREFIX/opt/antidote/share/antidote/antidote.zsh
 antidote load
 
