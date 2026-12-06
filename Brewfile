@@ -4,3 +4,5 @@ brew "neovim"
 cask "ghostty"
 # Organize software neatly under a single directory tree (e.g. /usr/local)
 brew "stow"
+# Fuzzy finder: Ctrl-R history, Ctrl-T files, Alt-C dirs
+brew "fzf"
