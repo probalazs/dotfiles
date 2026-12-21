@@ -43,3 +43,5 @@ brew "pgcli"
 brew "gh"
 # Friendly HTTP client
 brew "xh"
+# Editor
+brew "neovim"
