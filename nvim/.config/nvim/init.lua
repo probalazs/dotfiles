@@ -82,3 +82,22 @@ vim.api.nvim_create_autocmd("BufReadPost", {
     end
   end,
 })
+
+-- navigation
+-- :find uses fd for the file list, then fuzzy-matches what you typed
+function _G.fd_find(arg, _)
+  local files = vim.fn.systemlist({ "fd", "--type", "f", "--hidden", "--exclude", ".git" })
+  if arg == "" then
+    return files
+  end
+  return vim.fn.matchfuzzy(files, arg)
+end
+vim.o.findfunc = "v:lua.fd_find"
+
+-- Fuzzy matching in command-line completion (:b, :e, :help ...)
+vim.opt.wildoptions:append("fuzzy")
+
+map("n", "<leader>f", ":find ", { desc = "Find file" })
+map("n", "<leader>b", ":b ", { desc = "Switch buffer" })
+map("n", "<leader>bd", ":bd<CR>", { desc = "Delete buffer" })
+map("n", "<leader>bl", ":ls<CR>", { desc = "List buffer" })
