@@ -101,3 +101,22 @@ map("n", "<leader>f", ":find ", { desc = "Find file" })
 map("n", "<leader>b", ":b ", { desc = "Switch buffer" })
 map("n", "<leader>bd", ":bd<CR>", { desc = "Delete buffer" })
 map("n", "<leader>bl", ":ls<CR>", { desc = "List buffer" })
+
+-- grep + quickfix
+-- ripgrep: vimgrep output format, smart case, include dotfiles, respect .gitignore
+vim.o.grepprg = "rg --vimgrep --smart-case --hidden --glob=!.git"
+
+-- Build with CMake; compiler errors go into the quickfix list
+vim.o.makeprg = "cmake --build build"
+
+-- After :grep or :make, open the quickfix window if there are results
+vim.api.nvim_create_autocmd("QuickFixCmdPost", {
+  group = group,
+  pattern = { "grep", "make" },
+  desc = "Open quickfix after grep/make",
+  command = "cwindow",
+})
+
+map("n", "<leader>g", ":silent grep ", { desc = "Grep project" })
+map("n", "<leader>*", "<cmd>silent grep <cword><CR>", { desc = "Grep word under cursor" })
+map("n", "<leader>m", "<cmd>silent make<CR>", { desc = "Build (make)" })
