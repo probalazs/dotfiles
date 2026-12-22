@@ -35,3 +35,21 @@ vim.o.mouse = "a"
 
 -- yank/paste go through the macOS clipboard
 -- vim.o.clipboard = "unnamedplus"
+
+-- Leader must be set before any mapping that uses it (and before plugins)
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+
+local map = vim.keymap.set
+
+-- Esc in normal mode also clears search highlighting
+map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
+
+-- System clipboard on demand (useful if you left 'clipboard' off in Step 1)
+map({ "n", "v" }, "<leader>y", [["+y]], { desc = "Yank to system clipboard" })
+map("n", "<leader>Y", [["+Y]], { desc = "Yank line to system clipboard" })
+map({ "n", "v" }, "<leader>p", [["+p]], { desc = "Paste from system clipboard" })
+
+-- Move selected lines up/down in visual mode, re-indenting as they move
+map("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
+map("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
