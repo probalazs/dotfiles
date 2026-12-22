@@ -53,3 +53,32 @@ map({ "n", "v" }, "<leader>p", [["+p]], { desc = "Paste from system clipboard" }
 -- Move selected lines up/down in visual mode, re-indenting as they move
 map("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
 map("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
+
+-- autocommands
+local group = vim.api.nvim_create_augroup("user_config", { clear = true })
+
+-- Briefly highlight text after yanking, so you see what got copied
+vim.api.nvim_create_autocmd("TextYankPost", {
+  group = group,
+  desc = "Highlight yanked text",
+  callback = function()
+    vim.hl.hl_op()
+  end,
+})
+
+-- Reopen files where you left the cursor last time
+vim.api.nvim_create_autocmd("BufReadPost", {
+  group = group,
+  desc = "Restore last cursor position",
+  callback = function(args)
+    -- Commit messages should always start at the top
+    if vim.bo[args.buf].filetype == "gitcommit" then
+      return
+    end
+    local mark = vim.api.nvim_buf_get_mark(args.buf, '"')
+    local line_count = vim.api.nvim_buf_line_count(args.buf)
+    if mark[1] > 0 and mark[1] <= line_count then
+      vim.api.nvim_win_set_cursor(0, mark)
+    end
+  end,
+})
