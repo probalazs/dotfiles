@@ -373,3 +373,11 @@ local function toggle_terminal(pos)
 end
 
 map({ "n", "t" }, "<C-/>", function() toggle_terminal() end, { desc = "Toggle terminal" })
+
+-- surround + autopairs (mini.nvim)
+vim.pack.add({
+  "https://github.com/nvim-mini/mini.nvim",
+})
+
+require("mini.surround").setup()
+require("mini.pairs").setup()
