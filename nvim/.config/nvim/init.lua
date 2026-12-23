@@ -311,3 +311,65 @@ if vim.g.neovide then
   map("i", "<D-v>", "<C-r>+", { desc = "Paste" })
   map("n", "<D-s>", "<cmd>write<CR>", { desc = "Save" })
 end
+
+-- terminal
+-- Double Esc leaves terminal mode (single Esc still reaches programs like fzf)
+map("t", "<Esc><Esc>", [[<C-\><C-n>]], { desc = "Exit terminal mode" })
+
+local term = { buf = nil, win = nil, pos = nil, size = {} }
+
+local function open_window(pos)
+  if pos == "right" then
+    vim.cmd("botright vsplit")
+    vim.cmd("vertical resize " .. (term.size.right or math.floor(vim.o.columns * 0.4)))
+  else
+    vim.cmd("botright split")
+    vim.cmd("resize " .. (term.size.bottom or math.floor(vim.o.lines * 0.3)))
+  end
+end
+
+-- Just before the terminal window closes, record where it was and how big
+vim.api.nvim_create_autocmd("WinClosed", {
+  group = group,
+  desc = "Remember terminal position and size",
+  callback = function(args)
+    local win = tonumber(args.match)
+    if win ~= term.win then
+      return
+    end
+    local width = vim.api.nvim_win_get_width(win)
+    if width < vim.o.columns then
+      term.pos = "right"
+      term.size.right = width
+    else
+      term.pos = "bottom"
+      term.size.bottom = vim.api.nvim_win_get_height(win)
+    end
+    term.win = nil
+  end,
+})
+
+local function toggle_terminal(pos)
+  if term.win and vim.api.nvim_win_is_valid(term.win) then
+    vim.api.nvim_win_hide(term.win)  -- WinClosed records position and size
+    if pos == nil or pos == term.pos then
+      return
+    end
+  end
+
+  -- Requested side, else where it was last time, else decide by width
+  pos = pos or term.pos or (vim.o.columns >= 180 and "right" or "bottom")
+
+  open_window(pos)
+  if term.buf and vim.api.nvim_buf_is_valid(term.buf) then
+    vim.api.nvim_win_set_buf(0, term.buf)
+  else
+    vim.cmd.terminal()
+    term.buf = vim.api.nvim_get_current_buf()
+  end
+  term.win = vim.api.nvim_get_current_win()
+  term.pos = pos
+  vim.cmd.startinsert()
+end
+
+map({ "n", "t" }, "<C-/>", function() toggle_terminal() end, { desc = "Toggle terminal" })
