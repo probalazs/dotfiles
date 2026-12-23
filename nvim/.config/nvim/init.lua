@@ -145,7 +145,7 @@ vim.g.c_syntax_for_h = true
 
 vim.api.nvim_create_autocmd("FileType", {
   group = group,
-  pattern = { "c", "lua", "python", "typescript" },
+  pattern = { "c", "lua", "python" },
   desc = "Enable treesitter highlighting and folding",
   callback = function(args)
     if not pcall(vim.treesitter.start, args.buf) then
@@ -442,7 +442,7 @@ vim.pack.add({
 })
 
 -- Parsers Neovim doesn't ship (C and Lua are built in, so not listed)
-require("nvim-treesitter").install({ "python", "typescript" })
+require("nvim-treesitter").install({ "python" })
 
 -- Incremental selection: Alt-o grows, Alt-i shrinks
 map("n", "<A-o>", "van", { remap = true, desc = "Start/expand selection" })
