@@ -36,6 +36,9 @@ vim.o.mouse = "a"
 -- yank/paste go through the macOS clipboard
 -- vim.o.clipboard = "unnamedplus"
 
+-- colorscheme
+vim.cmd.colorscheme("retrobox")
+
 -- Leader must be set before any mapping that uses it (and before plugins)
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
@@ -97,8 +100,6 @@ vim.o.findfunc = "v:lua.fd_find"
 -- Fuzzy matching in command-line completion (:b, :e, :help ...)
 vim.opt.wildoptions:append("fuzzy")
 
-map("n", "<leader>f", ":find ", { desc = "Find file" })
-map("n", "<leader>b", ":b ", { desc = "Switch buffer" })
 map("n", "<leader>bd", ":bd<CR>", { desc = "Delete buffer" })
 map("n", "<leader>bl", ":ls<CR>", { desc = "List buffer" })
 
@@ -117,6 +118,22 @@ vim.api.nvim_create_autocmd("QuickFixCmdPost", {
   command = "cwindow",
 })
 
-map("n", "<leader>g", ":silent grep ", { desc = "Grep project" })
-map("n", "<leader>*", "<cmd>silent grep <cword><CR>", { desc = "Grep word under cursor" })
 map("n", "<leader>m", "<cmd>silent make<CR>", { desc = "Build (make)" })
+
+-- fuzzy finder
+vim.pack.add({
+  "https://github.com/ibhagwan/fzf-lua",
+})
+
+local fzf = require("fzf-lua")
+fzf.setup({})
+fzf.register_ui_select()  -- use fzf for any "pick one" menu (e.g. LSP code actions later)
+
+map("n", "<leader>f", fzf.files,       { desc = "Find files" })
+map("n", "<leader>b", fzf.buffers,     { desc = "Buffers" })
+map("n", "<leader>g", fzf.live_grep,   { desc = "Live grep" })
+map("n", "<leader>*", fzf.grep_cword,  { desc = "Grep word under cursor" })
+map("n", "<leader>o", fzf.oldfiles,    { desc = "Recent files" })
+map("n", "<leader>h", fzf.help_tags,   { desc = "Search help" })
+map("n", "<leader>k", fzf.keymaps,     { desc = "Search keymaps" })
+map("n", "<leader>r", fzf.resume,      { desc = "Resume last picker" })
