@@ -166,6 +166,12 @@ local fzf = require("fzf-lua")
 fzf.setup({})
 fzf.register_ui_select() -- use fzf for any "pick one" menu (e.g. LSP code actions later)
 
+map("n", "<leader><leader>", function()
+  fzf.buffers({
+    previewer = false,
+    winopts = { height = 0.4, width = 0.5 },
+  })
+end, { desc = "Buffers" })
 map("n", "<leader>f", fzf.files, { desc = "Find files" })
 map("n", "<leader>b", fzf.buffers, { desc = "Buffers" })
 map("n", "<leader>g", fzf.live_grep, { desc = "Live grep" })
