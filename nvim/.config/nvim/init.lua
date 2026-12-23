@@ -169,7 +169,6 @@ vim.lsp.config("clangd", {
   filetypes = { "c", "cpp" },
   root_markers = { ".clangd", "compile_commands.json", ".git" },
 })
-vim.lsp.enable("clangd")
 
 -- Buffer-local keymaps, only in buffers that have an LSP attached
 vim.api.nvim_create_autocmd("LspAttach", {
@@ -184,6 +183,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("n", "<leader>S", fzf.lsp_live_workspace_symbols, opts("Symbols in project"))
 
     local client = vim.lsp.get_client_by_id(args.data.client_id)
+    
+    -- Let basedpyright handle hover docs; ruff's are only lint rule docs
+    if client and client.name == "ruff" then
+      client.server_capabilities.hoverProvider = false
+    end
+
     if client and client:supports_method("textDocument/completion") then
       vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
     end
@@ -443,3 +448,26 @@ require("nvim-treesitter").install({ "python", "typescript" })
 map("n", "<A-o>", "van", { remap = true, desc = "Start/expand selection" })
 map("x", "<A-o>", "an",  { remap = true, desc = "Expand selection" })
 map("x", "<A-i>", "in",  { remap = true, desc = "Shrink selection" })
+
+-- Python
+vim.lsp.config("basedpyright", {
+  cmd = { "basedpyright-langserver", "--stdio" },
+  filetypes = { "python" },
+  root_markers = { "pyproject.toml", "setup.py", "requirements.txt", ".git" },
+  settings = {
+    basedpyright = {
+      disableOrganizeImports = true,  -- ruff does imports
+      analysis = {
+        typeCheckingMode = "standard",  -- default "recommended" is very strict
+      },
+    },
+  },
+})
+
+vim.lsp.config("ruff", {
+  cmd = { "ruff", "server" },
+  filetypes = { "python" },
+  root_markers = { "pyproject.toml", "ruff.toml", ".ruff.toml", ".git" },
+})
+
+vim.lsp.enable({ "clangd", "basedpyright", "ruff" })

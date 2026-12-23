@@ -47,6 +47,10 @@ brew "xh"
 brew "neovim"
 cask "neovide-app"
 cask "font-jetbrains-mono"
-# Compiler
-brew "llvm"
+# AST
 brew "tree-sitter-cli"
+# C/C++ development packages
+brew "llvm"
+# Python development packages
+brew "basedpyright"
+brew "ruff"
