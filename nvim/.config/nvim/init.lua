@@ -381,3 +381,38 @@ vim.pack.add({
 
 require("mini.surround").setup()
 require("mini.pairs").setup()
+
+-- keymap hints
+local miniclue = require("mini.clue")
+miniclue.setup({
+  triggers = {
+    { mode = "n", keys = "<Leader>" },
+    { mode = "x", keys = "<Leader>" },
+    { mode = "n", keys = "g" },
+    { mode = "x", keys = "g" },
+    { mode = "n", keys = "[" },
+    { mode = "n", keys = "]" },
+    { mode = "n", keys = "z" },
+    { mode = "x", keys = "z" },
+    { mode = "n", keys = "<C-w>" },
+    { mode = "n", keys = "'" },
+    { mode = "n", keys = "`" },
+    { mode = "n", keys = '"' },
+    { mode = "x", keys = '"' },
+    { mode = "i", keys = "<C-r>" },
+  },
+  clues = {
+    -- Descriptions for Vim's built-in keys
+    miniclue.gen_clues.g(),
+    miniclue.gen_clues.z(),
+    miniclue.gen_clues.windows(),
+    miniclue.gen_clues.marks(),
+    miniclue.gen_clues.registers(),
+    -- Names for your own key groups
+    { mode = "n", keys = "<Leader>c", desc = "+Code" },
+    { mode = "n", keys = "<Leader>d", desc = "+Diagnostics" },
+    { mode = "n", keys = "<Leader>h", desc = "+Git hunks" },
+    { mode = "n", keys = "<Leader>x", desc = "+Debug" },
+  },
+  window = { delay = 300 },
+})
