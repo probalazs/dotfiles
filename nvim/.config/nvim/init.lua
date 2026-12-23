@@ -306,7 +306,7 @@ local widgets = require("dap.ui.widgets")
 -- How to start the debug adapter (like `cmd` for an LSP server)
 dap.adapters.lldb = {
   type = "executable",
-  command = (vim.env.HOMEBREW_PREFIX or "/opt/homebrew") .. "/opt/llvm/bin/lldb-dap",
+  command = (vim.env.HOMEBREW_PREFIX or "/opt/homebrew") .. "/opt/lldb/bin/lldb-dap",
   name = "lldb",
 }
 
