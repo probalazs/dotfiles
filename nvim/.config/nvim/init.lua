@@ -229,3 +229,23 @@ end, { desc = "Toggle diagnostic lines" })
 map("n", "<leader>dd", fzf.diagnostics_document,  { desc = "Diagnostics in file" })
 map("n", "<leader>dw", fzf.diagnostics_workspace, { desc = "Diagnostics in project" })
 map("n", "<leader>dq", vim.diagnostic.setqflist,  { desc = "Diagnostics to quickfix" })
+
+-- git signs
+vim.pack.add({
+  "https://github.com/lewis6991/gitsigns.nvim",
+})
+
+require("gitsigns").setup({
+  on_attach = function(bufnr)
+    local gs = require("gitsigns")
+    local function opts(desc)
+      return { buf = bufnr, desc = desc }
+    end
+    map("n", "]h", function() gs.nav_hunk("next") end, opts("Next hunk"))
+    map("n", "[h", function() gs.nav_hunk("prev") end, opts("Previous hunk"))
+    map("n", "<leader>hp", gs.preview_hunk, opts("Preview hunk"))
+    map("n", "<leader>hs", gs.stage_hunk,   opts("Stage hunk"))
+    map("n", "<leader>hr", gs.reset_hunk,   opts("Reset hunk"))
+    map("n", "<leader>hb", gs.blame_line,   opts("Blame line"))
+  end,
+})
