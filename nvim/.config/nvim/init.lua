@@ -44,6 +44,10 @@ vim.cmd.colorscheme("retrobox")
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
+-- autocomplete
+vim.o.completeopt = "menuone,noselect,popup,fuzzy"
+vim.o.complete = "o,.,w,b"   -- LSP (omni) first, then this buffer, other windows, other buffers
+vim.o.autocomplete = true    -- open the menu automatically as you type
 local map = vim.keymap.set
 
 -- Esc in normal mode also clears search highlighting
@@ -221,16 +225,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
 
     if client and client:supports_method("textDocument/completion") then
-      -- Trigger completion on every identifier character, plus the server's own triggers
-      local chars = {}
-      for c in ("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_"):gmatch(".") do
-        table.insert(chars, c)
-      end
-      local provider = client.server_capabilities.completionProvider
-      vim.list_extend(chars, provider.triggerCharacters or {})
-      provider.triggerCharacters = chars
-
-      vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
+      -- autocomplete opens the menu now; keep this for <C-Space> and LSP extras
+      vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = false })
     end
     map("i", "<C-Space>", vim.lsp.completion.get, opts("Trigger completion"))
 
