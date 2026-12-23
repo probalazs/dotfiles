@@ -145,10 +145,12 @@ vim.g.c_syntax_for_h = true
 
 vim.api.nvim_create_autocmd("FileType", {
   group = group,
-  pattern = { "c", "lua" },
+  pattern = { "c", "lua", "python", "typescript" },
   desc = "Enable treesitter highlighting and folding",
   callback = function(args)
-    vim.treesitter.start(args.buf)
+    if not pcall(vim.treesitter.start, args.buf) then
+      return  -- no parser (yet), keep regex highlighting
+    end
     vim.wo.foldmethod = "expr"
     vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
   end,
@@ -416,3 +418,23 @@ miniclue.setup({
   },
   window = { delay = 300 },
 })
+
+-- extra treesitter parsers
+-- After nvim-treesitter itself updates, rebuild parsers so they match its queries
+vim.api.nvim_create_autocmd("PackChanged", {
+  group = group,
+  desc = "Update treesitter parsers",
+  callback = function(args)
+    if args.data.spec.name == "nvim-treesitter" and args.data.kind == "update" then
+      vim.cmd.packadd("nvim-treesitter")
+      vim.cmd("TSUpdate")
+    end
+  end,
+})
+
+vim.pack.add({
+  { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
+})
+
+-- Parsers Neovim doesn't ship (C and Lua are built in, so not listed)
+require("nvim-treesitter").install({ "python", "typescript" })

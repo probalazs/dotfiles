@@ -45,7 +45,8 @@ brew "gh"
 brew "xh"
 # Editor
 brew "neovim"
-cask "neovide"
+cask "neovide-app"
 cask "font-jetbrains-mono"
 # Compiler
 brew "llvm"
+brew "tree-sitter-cli"
