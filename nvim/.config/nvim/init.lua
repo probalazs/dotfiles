@@ -438,3 +438,8 @@ vim.pack.add({
 
 -- Parsers Neovim doesn't ship (C and Lua are built in, so not listed)
 require("nvim-treesitter").install({ "python", "typescript" })
+
+-- Incremental selection: Alt-o grows, Alt-i shrinks
+map("n", "<A-o>", "van", { remap = true, desc = "Start/expand selection" })
+map("x", "<A-o>", "an",  { remap = true, desc = "Expand selection" })
+map("x", "<A-i>", "in",  { remap = true, desc = "Shrink selection" })
