@@ -179,5 +179,18 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("n", "gd", vim.lsp.buf.definition, opts("Go to definition"))
     map("n", "<leader>s", fzf.lsp_document_symbols, opts("Symbols in file"))
     map("n", "<leader>S", fzf.lsp_live_workspace_symbols, opts("Symbols in project"))
+
+    local client = vim.lsp.get_client_by_id(args.data.client_id)
+    if client and client:supports_method("textDocument/completion") then
+      vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
+    end
+    map("i", "<C-Space>", vim.lsp.completion.get, opts("Trigger completion"))
   end,
 })
+
+-- completion
+-- menuone: show the menu even for a single match
+-- noselect: don't pre-select anything (no accidental inserts)
+-- popup: show docs for the highlighted item in a side window
+-- fuzzy: fuzzy-match what you typed against the candidates
+vim.o.completeopt = "menuone,noselect,popup,fuzzy"
