@@ -37,6 +37,7 @@ vim.o.mouse = "a"
 -- vim.o.clipboard = "unnamedplus"
 
 -- colorscheme
+vim.o.background = "dark"
 vim.cmd.colorscheme("retrobox")
 
 -- Leader must be set before any mapping that uses it (and before plugins)
@@ -290,3 +291,23 @@ map("n", "<leader>xr", dap.repl.open,    { desc = "Debug: REPL" })
 map("n", "<leader>xh", widgets.hover,    { desc = "Debug: value under cursor" })
 map("n", "<leader>xs", function() widgets.sidebar(widgets.scopes).open() end,
   { desc = "Debug: variables sidebar" })
+
+-- Neovide (GUI) settings; ignored in terminal Neovim
+if vim.g.neovide then
+  vim.o.guifont = "JetBrains Mono:h14"
+  vim.g.neovide_input_macos_option_key_is_meta = "only_left"  -- left Option = Alt
+  vim.g.neovide_theme = "dark"
+  -- No animations
+  vim.g.neovide_cursor_animation_length = 0
+  vim.g.neovide_cursor_short_animation_length = 0
+  vim.g.neovide_cursor_trail_size = 0
+  vim.g.neovide_scroll_animation_length = 0
+  vim.g.neovide_position_animation_length = 0
+  vim.g.neovide_cursor_vfx_mode = ""
+
+  -- Cmd-based shortcuts, like a normal Mac app
+  map({ "n", "v" }, "<D-c>", [["+y]], { desc = "Copy" })
+  map({ "n", "v" }, "<D-v>", [["+p]], { desc = "Paste" })
+  map("i", "<D-v>", "<C-r>+", { desc = "Paste" })
+  map("n", "<D-s>", "<cmd>write<CR>", { desc = "Save" })
+end

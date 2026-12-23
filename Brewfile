@@ -45,4 +45,7 @@ brew "gh"
 brew "xh"
 # Editor
 brew "neovim"
+cask "neovide"
+cask "font-jetbrains-mono"
+# Compiler
 brew "llvm"
