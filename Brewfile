@@ -51,6 +51,7 @@ cask "font-jetbrains-mono"
 brew "tree-sitter-cli"
 # C/C++ development packages
 brew "llvm"
+brew "lldb"
 # Python development packages
 brew "basedpyright"
 brew "ruff"

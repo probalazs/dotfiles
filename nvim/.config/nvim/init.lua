@@ -58,6 +58,37 @@ map({ "n", "v" }, "<leader>p", [["+p]], { desc = "Paste from system clipboard" }
 map("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
 map("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
 
+-- Completion menu: Tab / Shift-Tab to move, Enter to accept
+local function pum_visible()
+  return vim.fn.pumvisible() == 1
+end
+
+map("i", "<Tab>", function()
+  if pum_visible() then
+    return "<C-n>"
+  elseif vim.snippet.active({ direction = 1 }) then
+    return "<Cmd>lua vim.snippet.jump(1)<CR>"
+  end
+  return "<Tab>"
+end, { expr = true, desc = "Next completion / snippet field" })
+
+map("i", "<S-Tab>", function()
+  if pum_visible() then
+    return "<C-p>"
+  elseif vim.snippet.active({ direction = -1 }) then
+    return "<Cmd>lua vim.snippet.jump(-1)<CR>"
+  end
+  return "<S-Tab>"
+end, { expr = true, desc = "Previous completion / snippet field" })
+
+map("i", "<CR>", function()
+  -- Accept only if an item is actually selected; otherwise a normal newline
+  if pum_visible() and vim.fn.complete_info({ "selected" }).selected ~= -1 then
+    return "<C-y>"
+  end
+  return "<CR>"
+end, { expr = true, desc = "Accept completion or newline" })
+
 -- autocommands
 local group = vim.api.nvim_create_augroup("user_config", { clear = true })
 
@@ -190,6 +221,15 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
 
     if client and client:supports_method("textDocument/completion") then
+      -- Trigger completion on every identifier character, plus the server's own triggers
+      local chars = {}
+      for c in ("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_"):gmatch(".") do
+        table.insert(chars, c)
+      end
+      local provider = client.server_capabilities.completionProvider
+      vim.list_extend(chars, provider.triggerCharacters or {})
+      provider.triggerCharacters = chars
+
       vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
     end
     map("i", "<C-Space>", vim.lsp.completion.get, opts("Trigger completion"))
