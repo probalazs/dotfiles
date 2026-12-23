@@ -137,3 +137,21 @@ map("n", "<leader>o", fzf.oldfiles,    { desc = "Recent files" })
 map("n", "<leader>h", fzf.help_tags,   { desc = "Search help" })
 map("n", "<leader>k", fzf.keymaps,     { desc = "Search keymaps" })
 map("n", "<leader>r", fzf.resume,      { desc = "Resume last picker" })
+
+-- treesitter
+-- Treat .h files as C, not C++ (Vim's default guess is C++)
+vim.g.c_syntax_for_h = true
+
+vim.api.nvim_create_autocmd("FileType", {
+  group = group,
+  pattern = { "c", "lua" },
+  desc = "Enable treesitter highlighting and folding",
+  callback = function(args)
+    vim.treesitter.start(args.buf)
+    vim.wo.foldmethod = "expr"
+    vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+  end,
+})
+
+-- Start with all folds open; close them yourself when you want to
+vim.o.foldlevelstart = 99
