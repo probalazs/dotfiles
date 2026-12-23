@@ -43,7 +43,17 @@ For two files use `<C-^>`; for your main files use uppercase marks; for the rest
 | `<C-/>` | toggle terminal (remembers side and size) |
 | `<Esc><Esc>` | leave terminal mode |
 
-**In oil:** edit names like text, `dd` to delete, `o` to create (`name/` = folder), `:w` to apply, `g?` for keys.
+**Browsing folders (oil):** a folder is a buffer, so edit names like text and `:w` applies the changes to disk.
+
+| Keys | What it does |
+| --- | --- |
+| `-` | open the current file’s folder; inside oil, go up one folder |
+| `nvim .` / `:e .` / `_` | open the project root |
+| `<CR>` | open file / enter folder |
+| `<C-p>` / `g.` | preview file / show hidden files |
+| `cw` / `dd` / `o` | rename / delete (to Trash) / create (`name/` = folder) |
+| `dd` then `p` elsewhere | move a file |
+| `:w` / `g?` | apply changes / all oil keys |
 
 **In fzf pickers:** type to filter, `<CR>` open, `<C-v>` / `<C-s>` split, `<Tab>` multi-select, `<A-q>` to quickfix.
 

@@ -550,3 +550,20 @@ vim.pack.add({
   "https://github.com/NMAC427/guess-indent.nvim",
 })
 require("guess-indent").setup({})
+
+-- File explorer
+vim.pack.add({
+  "https://github.com/stevearc/oil.nvim",
+})
+
+require("oil").setup({
+  default_file_explorer = true, -- `nvim .` and `:e dir/` open oil
+  delete_to_trash = true,       -- deletes go to the macOS Trash
+  view_options = { show_hidden = true },
+  keymaps = {
+    ["<C-h>"] = false, -- keep your window navigation
+    ["<C-l>"] = false,
+  },
+})
+
+map("n", "-", "<cmd>Oil<CR>", { desc = "Open parent directory" })
