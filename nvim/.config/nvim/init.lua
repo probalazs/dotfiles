@@ -567,3 +567,11 @@ require("oil").setup({
 })
 
 map("n", "-", "<cmd>Oil<CR>", { desc = "Open parent directory" })
+
+-- Git
+vim.pack.add({
+  "https://github.com/tpope/vim-fugitive",
+})
+
+map("n", "<leader>G", "<cmd>Git<CR>", { desc = "Git status" })
+map("n", "<leader>B", fzf.git_branches, { desc = "Git branches" })
