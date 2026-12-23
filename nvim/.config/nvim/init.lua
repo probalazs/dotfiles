@@ -194,3 +194,25 @@ vim.api.nvim_create_autocmd("LspAttach", {
 -- popup: show docs for the highlighted item in a side window
 -- fuzzy: fuzzy-match what you typed against the candidates
 vim.o.completeopt = "menuone,noselect,popup,fuzzy"
+
+-- diagnostics
+-- Rounded borders on all floating windows (diagnostics, hover K, signature help)
+vim.o.winborder = "rounded"
+
+vim.diagnostic.config({
+  severity_sort = true,   -- errors before warnings when several are on a line
+  underline = true,
+  signs = true,
+  virtual_text = { spacing = 2, source = "if_many" },
+  float = { source = true },  -- show which tool reported it (clangd vs clang-tidy)
+})
+
+-- Toggle detailed messages below the current line (good for long C errors)
+map("n", "<leader>dl", function()
+  local on = vim.diagnostic.config().virtual_lines
+  vim.diagnostic.config({ virtual_lines = not on and { current_line = true } or false })
+end, { desc = "Toggle diagnostic lines" })
+
+map("n", "<leader>dd", fzf.diagnostics_document,  { desc = "Diagnostics in file" })
+map("n", "<leader>dw", fzf.diagnostics_workspace, { desc = "Diagnostics in project" })
+map("n", "<leader>dq", vim.diagnostic.setqflist,  { desc = "Diagnostics to quickfix" })
