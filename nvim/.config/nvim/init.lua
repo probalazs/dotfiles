@@ -249,3 +249,44 @@ require("gitsigns").setup({
     map("n", "<leader>hb", gs.blame_line,   opts("Blame line"))
   end,
 })
+ 
+-- debugging
+vim.pack.add({
+  "https://github.com/mfussenegger/nvim-dap",
+})
+
+local dap = require("dap")
+local widgets = require("dap.ui.widgets")
+
+-- How to start the debug adapter (like `cmd` for an LSP server)
+dap.adapters.lldb = {
+  type = "executable",
+  command = (vim.env.HOMEBREW_PREFIX or "/opt/homebrew") .. "/opt/llvm/bin/lldb-dap",
+  name = "lldb",
+}
+
+-- What to debug in C files
+dap.configurations.c = {
+  {
+    name = "Launch",
+    type = "lldb",
+    request = "launch",
+    program = function()
+      return vim.fn.input("Executable: ", vim.fn.getcwd() .. "/build/", "file")
+    end,
+    args = function()
+      return vim.split(vim.fn.input("Args: "), " ", { trimempty = true })
+    end,
+    cwd = "${workspaceFolder}",
+  },
+}
+
+map("n", "<F5>",  dap.continue,          { desc = "Debug: start/continue" })
+map("n", "<F9>",  dap.toggle_breakpoint, { desc = "Debug: toggle breakpoint" })
+map("n", "<F10>", dap.step_over,         { desc = "Debug: step over" })
+map("n", "<F11>", dap.step_into,         { desc = "Debug: step into" })
+map("n", "<F12>", dap.step_out,          { desc = "Debug: step out" })
+map("n", "<leader>xr", dap.repl.open,    { desc = "Debug: REPL" })
+map("n", "<leader>xh", widgets.hover,    { desc = "Debug: value under cursor" })
+map("n", "<leader>xs", function() widgets.sidebar(widgets.scopes).open() end,
+  { desc = "Debug: variables sidebar" })
