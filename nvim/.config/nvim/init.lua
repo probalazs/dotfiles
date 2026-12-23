@@ -46,8 +46,8 @@ vim.g.maplocalleader = " "
 
 -- autocomplete
 vim.o.completeopt = "menuone,noselect,popup,fuzzy"
-vim.o.complete = "o,.,w,b"   -- LSP (omni) first, then this buffer, other windows, other buffers
-vim.o.autocomplete = true    -- open the menu automatically as you type
+vim.o.complete = "o,.,w,b" -- LSP (omni) first, then this buffer, other windows, other buffers
+vim.o.autocomplete = true  -- open the menu automatically as you type
 local map = vim.keymap.set
 
 -- Esc in normal mode also clears search highlighting
@@ -131,6 +131,7 @@ function _G.fd_find(arg, _)
   end
   return vim.fn.matchfuzzy(files, arg)
 end
+
 vim.o.findfunc = "v:lua.fd_find"
 
 -- Fuzzy matching in command-line completion (:b, :e, :help ...)
@@ -163,16 +164,16 @@ vim.pack.add({
 
 local fzf = require("fzf-lua")
 fzf.setup({})
-fzf.register_ui_select()  -- use fzf for any "pick one" menu (e.g. LSP code actions later)
+fzf.register_ui_select() -- use fzf for any "pick one" menu (e.g. LSP code actions later)
 
-map("n", "<leader>f", fzf.files,       { desc = "Find files" })
-map("n", "<leader>b", fzf.buffers,     { desc = "Buffers" })
-map("n", "<leader>g", fzf.live_grep,   { desc = "Live grep" })
-map("n", "<leader>*", fzf.grep_cword,  { desc = "Grep word under cursor" })
-map("n", "<leader>o", fzf.oldfiles,    { desc = "Recent files" })
-map("n", "<leader>h", fzf.help_tags,   { desc = "Search help" })
-map("n", "<leader>k", fzf.keymaps,     { desc = "Search keymaps" })
-map("n", "<leader>r", fzf.resume,      { desc = "Resume last picker" })
+map("n", "<leader>f", fzf.files, { desc = "Find files" })
+map("n", "<leader>b", fzf.buffers, { desc = "Buffers" })
+map("n", "<leader>g", fzf.live_grep, { desc = "Live grep" })
+map("n", "<leader>*", fzf.grep_cword, { desc = "Grep word under cursor" })
+map("n", "<leader>o", fzf.oldfiles, { desc = "Recent files" })
+map("n", "<leader>h", fzf.help_tags, { desc = "Search help" })
+map("n", "<leader>k", fzf.keymaps, { desc = "Search keymaps" })
+map("n", "<leader>r", fzf.resume, { desc = "Resume last picker" })
 
 -- treesitter
 -- Treat .h files as C, not C++ (Vim's default guess is C++)
@@ -184,7 +185,7 @@ vim.api.nvim_create_autocmd("FileType", {
   desc = "Enable treesitter highlighting and folding",
   callback = function(args)
     if not pcall(vim.treesitter.start, args.buf) then
-      return  -- no parser (yet), keep regex highlighting
+      return -- no parser (yet), keep regex highlighting
     end
     vim.wo.foldmethod = "expr"
     vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
@@ -198,8 +199,8 @@ vim.o.foldlevelstart = 99
 vim.lsp.config("clangd", {
   cmd = {
     vim.env.HOMEBREW_PREFIX .. "/opt/llvm/bin/clangd",
-    "--background-index",   -- index the whole project in the background
-    "--clang-tidy",         -- extra lint checks
+    "--background-index", -- index the whole project in the background
+    "--clang-tidy",       -- extra lint checks
   },
   filetypes = { "c", "cpp" },
   root_markers = { ".clangd", "compile_commands.json", ".git" },
@@ -218,7 +219,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("n", "<leader>S", fzf.lsp_live_workspace_symbols, opts("Symbols in project"))
 
     local client = vim.lsp.get_client_by_id(args.data.client_id)
-    
+
     -- Let basedpyright handle hover docs; ruff's are only lint rule docs
     if client and client.name == "ruff" then
       client.server_capabilities.hoverProvider = false
@@ -257,11 +258,11 @@ vim.o.completeopt = "menuone,noselect,popup,fuzzy"
 vim.o.winborder = "rounded"
 
 vim.diagnostic.config({
-  severity_sort = true,   -- errors before warnings when several are on a line
+  severity_sort = true, -- errors before warnings when several are on a line
   underline = true,
   signs = true,
   virtual_text = { spacing = 2, source = "if_many" },
-  float = { source = true },  -- show which tool reported it (clangd vs clang-tidy)
+  float = { source = true }, -- show which tool reported it (clangd vs clang-tidy)
 })
 
 -- Toggle detailed messages below the current line (good for long C errors)
@@ -270,9 +271,9 @@ map("n", "<leader>dl", function()
   vim.diagnostic.config({ virtual_lines = not on and { current_line = true } or false })
 end, { desc = "Toggle diagnostic lines" })
 
-map("n", "<leader>dd", fzf.diagnostics_document,  { desc = "Diagnostics in file" })
+map("n", "<leader>dd", fzf.diagnostics_document, { desc = "Diagnostics in file" })
 map("n", "<leader>dw", fzf.diagnostics_workspace, { desc = "Diagnostics in project" })
-map("n", "<leader>dq", vim.diagnostic.setqflist,  { desc = "Diagnostics to quickfix" })
+map("n", "<leader>dq", vim.diagnostic.setqflist, { desc = "Diagnostics to quickfix" })
 
 -- git signs
 vim.pack.add({
@@ -288,12 +289,12 @@ require("gitsigns").setup({
     map("n", "]h", function() gs.nav_hunk("next") end, opts("Next hunk"))
     map("n", "[h", function() gs.nav_hunk("prev") end, opts("Previous hunk"))
     map("n", "<leader>hp", gs.preview_hunk, opts("Preview hunk"))
-    map("n", "<leader>hs", gs.stage_hunk,   opts("Stage hunk"))
-    map("n", "<leader>hr", gs.reset_hunk,   opts("Reset hunk"))
-    map("n", "<leader>hb", gs.blame_line,   opts("Blame line"))
+    map("n", "<leader>hs", gs.stage_hunk, opts("Stage hunk"))
+    map("n", "<leader>hr", gs.reset_hunk, opts("Reset hunk"))
+    map("n", "<leader>hb", gs.blame_line, opts("Blame line"))
   end,
 })
- 
+
 -- debugging
 vim.pack.add({
   "https://github.com/mfussenegger/nvim-dap",
@@ -325,20 +326,20 @@ dap.configurations.c = {
   },
 }
 
-map("n", "<F5>",  dap.continue,          { desc = "Debug: start/continue" })
-map("n", "<F9>",  dap.toggle_breakpoint, { desc = "Debug: toggle breakpoint" })
-map("n", "<F10>", dap.step_over,         { desc = "Debug: step over" })
-map("n", "<F11>", dap.step_into,         { desc = "Debug: step into" })
-map("n", "<F12>", dap.step_out,          { desc = "Debug: step out" })
-map("n", "<leader>xr", dap.repl.open,    { desc = "Debug: REPL" })
-map("n", "<leader>xh", widgets.hover,    { desc = "Debug: value under cursor" })
+map("n", "<F5>", dap.continue, { desc = "Debug: start/continue" })
+map("n", "<F9>", dap.toggle_breakpoint, { desc = "Debug: toggle breakpoint" })
+map("n", "<F10>", dap.step_over, { desc = "Debug: step over" })
+map("n", "<F11>", dap.step_into, { desc = "Debug: step into" })
+map("n", "<F12>", dap.step_out, { desc = "Debug: step out" })
+map("n", "<leader>xr", dap.repl.open, { desc = "Debug: REPL" })
+map("n", "<leader>xh", widgets.hover, { desc = "Debug: value under cursor" })
 map("n", "<leader>xs", function() widgets.sidebar(widgets.scopes).open() end,
   { desc = "Debug: variables sidebar" })
 
 -- Neovide (GUI) settings; ignored in terminal Neovim
 if vim.g.neovide then
   vim.o.guifont = "JetBrains Mono:h14"
-  vim.g.neovide_input_macos_option_key_is_meta = "only_left"  -- left Option = Alt
+  vim.g.neovide_input_macos_option_key_is_meta = "only_left" -- left Option = Alt
   vim.g.neovide_theme = "dark"
   -- No animations
   vim.g.neovide_cursor_animation_length = 0
@@ -394,7 +395,7 @@ vim.api.nvim_create_autocmd("WinClosed", {
 
 local function toggle_terminal(pos)
   if term.win and vim.api.nvim_win_is_valid(term.win) then
-    vim.api.nvim_win_hide(term.win)  -- WinClosed records position and size
+    vim.api.nvim_win_hide(term.win) -- WinClosed records position and size
     if pos == nil or pos == term.pos then
       return
     end
@@ -460,6 +461,17 @@ miniclue.setup({
   window = { delay = 300 },
 })
 
+require("mini.surround").setup()
+require("mini.pairs").setup()
+require("mini.ai").setup({
+  mappings = {
+    -- Keep Neovim's built-in an/in for incremental selection;
+    -- use aN/iN for "next" text objects instead
+    around_next = "aN",
+    inside_next = "iN",
+  },
+})
+
 -- extra treesitter parsers
 -- After nvim-treesitter itself updates, rebuild parsers so they match its queries
 vim.api.nvim_create_autocmd("PackChanged", {
@@ -482,8 +494,8 @@ require("nvim-treesitter").install({ "python" })
 
 -- Incremental selection: Alt-o grows, Alt-i shrinks
 map("n", "<A-o>", "van", { remap = true, desc = "Start/expand selection" })
-map("x", "<A-o>", "an",  { remap = true, desc = "Expand selection" })
-map("x", "<A-i>", "in",  { remap = true, desc = "Shrink selection" })
+map("x", "<A-o>", "an", { remap = true, desc = "Expand selection" })
+map("x", "<A-i>", "in", { remap = true, desc = "Shrink selection" })
 
 -- Python
 vim.lsp.config("basedpyright", {
@@ -492,9 +504,9 @@ vim.lsp.config("basedpyright", {
   root_markers = { "pyproject.toml", "setup.py", "requirements.txt", ".git" },
   settings = {
     basedpyright = {
-      disableOrganizeImports = true,  -- ruff does imports
+      disableOrganizeImports = true,   -- ruff does imports
       analysis = {
-        typeCheckingMode = "standard",  -- default "recommended" is very strict
+        typeCheckingMode = "standard", -- default "recommended" is very strict
       },
     },
   },
@@ -506,4 +518,29 @@ vim.lsp.config("ruff", {
   root_markers = { "pyproject.toml", "ruff.toml", ".ruff.toml", ".git" },
 })
 
-vim.lsp.enable({ "clangd", "basedpyright", "ruff" })
+vim.lsp.config("lua_ls", {
+  cmd = { "lua-language-server" },
+  filetypes = { "lua" },
+  root_markers = { ".luarc.json", ".luarc.jsonc", ".git" },
+  settings = {
+    Lua = {
+      runtime = { version = "LuaJIT" }, -- the Lua Neovim runs
+      workspace = {
+        checkThirdParty = false,
+        library = { vim.env.VIMRUNTIME }, -- teach it the vim.* API
+      },
+    },
+  },
+})
+
+vim.lsp.enable({ "clangd", "basedpyright", "ruff", "lua_ls" })
+
+-- Undo tree (built in since 0.12)
+vim.cmd.packadd("nvim.undotree")
+map("n", "<leader>u", "<cmd>Undotree<CR>", { desc = "Undo tree" })
+
+-- Detect indentation from file content
+vim.pack.add({
+  "https://github.com/NMAC427/guess-indent.nvim",
+})
+require("guess-indent").setup({})

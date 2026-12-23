@@ -55,3 +55,5 @@ brew "lldb"
 # Python development packages
 brew "basedpyright"
 brew "ruff"
+# lua development packages
+brew "lua-language-server"
