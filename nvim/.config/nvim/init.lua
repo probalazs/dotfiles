@@ -155,3 +155,29 @@ vim.api.nvim_create_autocmd("FileType", {
 
 -- Start with all folds open; close them yourself when you want to
 vim.o.foldlevelstart = 99
+
+-- LSP
+vim.lsp.config("clangd", {
+  cmd = {
+    vim.env.HOMEBREW_PREFIX .. "/opt/llvm/bin/clangd",
+    "--background-index",   -- index the whole project in the background
+    "--clang-tidy",         -- extra lint checks
+  },
+  filetypes = { "c", "cpp" },
+  root_markers = { ".clangd", "compile_commands.json", ".git" },
+})
+vim.lsp.enable("clangd")
+
+-- Buffer-local keymaps, only in buffers that have an LSP attached
+vim.api.nvim_create_autocmd("LspAttach", {
+  group = group,
+  desc = "LSP keymaps",
+  callback = function(args)
+    local function opts(desc)
+      return { buf = args.buf, desc = desc }
+    end
+    map("n", "gd", vim.lsp.buf.definition, opts("Go to definition"))
+    map("n", "<leader>s", fzf.lsp_document_symbols, opts("Symbols in file"))
+    map("n", "<leader>S", fzf.lsp_live_workspace_symbols, opts("Symbols in project"))
+  end,
+})

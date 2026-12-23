@@ -45,3 +45,4 @@ brew "gh"
 brew "xh"
 # Editor
 brew "neovim"
+brew "llvm"
