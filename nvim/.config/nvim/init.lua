@@ -569,9 +569,13 @@ require("oil").setup({
 map("n", "-", "<cmd>Oil<CR>", { desc = "Open parent directory" })
 
 -- Git
-vim.pack.add({
-  "https://github.com/tpope/vim-fugitive",
-})
-
-map("n", "<leader>G", "<cmd>Git<CR>", { desc = "Git status" })
-map("n", "<leader>B", fzf.git_branches, { desc = "Git branches" })
+map("n", "<leader>G", function()
+  vim.cmd.tabnew()
+  vim.fn.jobstart({ "lazygit" }, {
+    term = true,
+    on_exit = function() vim.cmd("silent! tabclose") end,
+  })
+  -- lazygit uses Esc a lot: send it straight through in this buffer
+  map("t", "<Esc>", "<Esc>", { buf = 0, nowait = true })
+  vim.cmd.startinsert()
+end, { desc = "Lazygit" })

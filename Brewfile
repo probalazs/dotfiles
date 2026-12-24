@@ -57,3 +57,6 @@ brew "basedpyright"
 brew "ruff"
 # lua development packages
 brew "lua-language-server"
+# Git
+brew "lazygit"
+brew "git-delta"
