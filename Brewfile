@@ -61,6 +61,10 @@ brew "lua-language-server"
 brew "go"
 brew "gopls"     # the official Go language server, from the Go team
 brew "delve"     # Go debugger, only if you want debugging
+# Javascript/Typescript development packages
+brew "typescript"                  # global tsc (TS 7), fallback for loose files
+brew "typescript-language-server"  # server for TS 6 and older projects
+brew "prettier"                    # fallback formatter
 # Git
 brew "lazygit"
 brew "git-delta"
