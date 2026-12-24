@@ -95,7 +95,13 @@ end, { expr = true, desc = "Accept completion or newline" })
 
 -- autocommands
 local group = vim.api.nvim_create_augroup("user_config", { clear = true })
-
+--
+-- Reload files changed outside Neovim (e.g. by Claude Code or git)
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter" }, {
+  group = group,
+  desc = "Check for external file changes",
+  command = "checktime",
+})
 -- Briefly highlight text after yanking, so you see what got copied
 vim.api.nvim_create_autocmd("TextYankPost", {
   group = group,
