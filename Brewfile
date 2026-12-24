@@ -57,6 +57,10 @@ brew "basedpyright"
 brew "ruff"
 # lua development packages
 brew "lua-language-server"
+# GO development packages
+brew "go"
+brew "gopls"     # the official Go language server, from the Go team
+brew "delve"     # Go debugger, only if you want debugging
 # Git
 brew "lazygit"
 brew "git-delta"

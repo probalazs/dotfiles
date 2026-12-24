@@ -342,6 +342,16 @@ map("n", "<leader>xh", widgets.hover, { desc = "Debug: value under cursor" })
 map("n", "<leader>xs", function() widgets.sidebar(widgets.scopes).open() end,
   { desc = "Debug: variables sidebar" })
 
+dap.adapters.delve = {
+  type = "server",
+  port = "${port}",
+  executable = { command = "dlv", args = { "dap", "-l", "127.0.0.1:${port}" } },
+}
+
+dap.configurations.go = {
+  { type = "delve", name = "Debug file", request = "launch", program = "${file}" },
+}
+
 -- Neovide (GUI) settings; ignored in terminal Neovim
 if vim.g.neovide then
   vim.o.guifont = "JetBrains Mono:h14"
@@ -539,7 +549,16 @@ vim.lsp.config("lua_ls", {
   },
 })
 
-vim.lsp.enable({ "clangd", "basedpyright", "ruff", "lua_ls" })
+vim.lsp.config("gopls", {
+  cmd = { "gopls" },
+  filetypes = { "go", "gomod", "gowork", "gotmpl" },
+  root_markers = { "go.work", "go.mod", ".git" },
+  settings = {
+    gopls = { staticcheck = true }, -- extra analysis, like clang-tidy for Go
+  },
+})
+
+vim.lsp.enable({ "clangd", "basedpyright", "ruff", "lua_ls", "gopls" })
 
 -- Undo tree (built in since 0.12)
 vim.cmd.packadd("nvim.undotree")
