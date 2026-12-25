@@ -61,6 +61,12 @@ map({ "n", "v" }, "<leader>p", [["+p]], { desc = "Paste from system clipboard" }
 map("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
 map("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
 
+-- Move between windows
+map("n", "<C-h>", "<C-w>h", { desc = "Window left" })
+map("n", "<C-j>", "<C-w>j", { desc = "Window down" })
+map("n", "<C-k>", "<C-w>k", { desc = "Window up" })
+map("n", "<C-l>", "<C-w>l", { desc = "Window right" })
+
 -- Autocommands ----------------------------------------------------------------
 
 -- Reload files changed outside Neovim (e.g. by Claude Code or git)
