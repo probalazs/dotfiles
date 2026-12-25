@@ -122,19 +122,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
       vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
     end
     map("i", "<C-Space>", vim.lsp.completion.get, opts("Trigger completion"))
-
-    -- Format on save, if this server can format
-    if client and client:supports_method("textDocument/formatting") then
-      vim.api.nvim_create_autocmd("BufWritePre", {
-        group = vim.api.nvim_create_augroup("lsp_format_" .. args.buf, { clear = true }),
-        buffer = args.buf,
-        desc = "Format on save",
-        callback = function()
-          vim.lsp.buf.format({ bufnr = args.buf, id = client.id, timeout_ms = 1000 })
-        end,
-      })
-    end
-    map("n", "<leader>cf", vim.lsp.buf.format, opts("Format file"))
   end,
 })
 

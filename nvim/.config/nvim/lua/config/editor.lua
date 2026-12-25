@@ -101,9 +101,6 @@ vim.pack.add({
   "https://github.com/nvim-mini/mini.nvim",
 })
 
-require("mini.surround").setup()
-require("mini.pairs").setup()
-
 -- keymap hints
 local miniclue = require("mini.clue")
 miniclue.setup({

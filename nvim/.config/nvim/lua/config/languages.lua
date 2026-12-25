@@ -4,7 +4,7 @@
 
 vim.lsp.config("clangd", {
   cmd = {
-    vim.env.HOMEBREW_PREFIX .. "/opt/llvm/bin/clangd",
+    (vim.env.HOMEBREW_PREFIX or "/opt/homebrew") .. "/opt/llvm/bin/clangd",
     "--background-index", -- index the whole project in the background
     "--clang-tidy",       -- extra lint checks
   },
