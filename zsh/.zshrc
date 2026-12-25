@@ -151,3 +151,9 @@ antidote load
 
 # needs the plugin loaded: the styles array is created by syntax-highlighting
 ZSH_HIGHLIGHT_STYLES[comment]='fg=8'
+
+###### lazygit ######
+export LG_CONFIG_FILE="$HOME/.config/lazygit/config.yml"
+
+###### default editor ######
+export EDITOR=nvim

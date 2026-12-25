@@ -25,16 +25,21 @@
 
 [delta]
     navigate = true      # n / N jump between files in a diff
+    line-numbers = true        # line numbers in the margin
+    syntax-theme = gruvbox-dark  # close to your retrobox colours
 
 [merge]
     conflictStyle = zdiff3    # conflicts also show the original version
 
 [diff]
     algorithm = histogram     # usually cleaner diffs than the default
+    context = 5
 
 [alias]
     st = status -sb
     lg = log --oneline --graph --decorate -20
+    ds = "!git -c delta.side-by-side=true diff"    # side-by-side diff
+    dw = diff --function-context 
 
 # Machine-specific overrides, not in the repo. Ignored if the file doesn't exist.
 [include]
