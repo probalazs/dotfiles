@@ -116,3 +116,17 @@ LSP keys start with `gr`; diagnostic keys use `d`. Files format on save.
 | `<leader>k` | search all keymaps by description |
 | Pause after `<leader>`, `g`, `z`, `[`, `"` | hint window with what can follow |
 | `:help topic` / `:checkhealth` | docs / setup check |
+
+## Where things live in the config
+
+`nvim/.config/nvim/init.lua` sets the leader key and loads these files from `lua/config/`, in this order:
+
+| File | What is in it |
+| --- | --- |
+| `editor.lua` | options, colorscheme, general keymaps, mini.nvim, undo tree, Neovide |
+| `navigation.lua` | `:find`, grep, build, quickfix, buffers, fzf, oil |
+| `code.lua` | treesitter, completion, LSP keymaps, diagnostics, formatting |
+| `languages.lua` | one language server setup per language |
+| `tools.lua` | git signs, lazygit, terminal, debugger |
+
+After adding a new file, run `stow nvim` in this repo to link it.
