@@ -46,8 +46,8 @@ vim.g.maplocalleader = " "
 
 -- autocomplete
 vim.o.completeopt = "menuone,noselect,popup,fuzzy"
-vim.o.complete = "o,.,w,b" -- LSP (omni) first, then this buffer, other windows, other buffers
-vim.o.autocomplete = true  -- open the menu automatically as you type
+vim.o.complete = ".,w,b"  -- words; also what <C-n> uses in every buffer
+vim.o.autocomplete = true -- open the menu automatically as you type
 local map = vim.keymap.set
 
 -- Esc in normal mode also clears search highlighting
@@ -238,8 +238,18 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
 
     if client and client:supports_method("textDocument/completion") then
-      -- autocomplete opens the menu now; keep this for <C-Space> and LSP extras
-      vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = false })
+      -- turn off local complete for lsp
+      vim.bo[args.buf].autocomplete = false
+      -- Trigger on every identifier character, plus the server's own triggers
+      local chars = {}
+      for c in ("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_"):gmatch(".") do
+        table.insert(chars, c)
+      end
+      local provider = client.server_capabilities.completionProvider
+      vim.list_extend(chars, provider.triggerCharacters or {})
+      provider.triggerCharacters = chars
+
+      vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
     end
     map("i", "<C-Space>", vim.lsp.completion.get, opts("Trigger completion"))
 
@@ -258,12 +268,15 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
--- completion
--- menuone: show the menu even for a single match
--- noselect: don't pre-select anything (no accidental inserts)
--- popup: show docs for the highlighted item in a side window
--- fuzzy: fuzzy-match what you typed against the candidates
-vim.o.completeopt = "menuone,noselect,popup,fuzzy"
+-- autocomplete only in buffers without an LSP that does completion
+vim.api.nvim_create_autocmd({ "BufEnter", "LspAttach" }, {
+  group = group,
+  desc = "autocomplete only without LSP",
+  callback = function(args)
+    local lsp = vim.lsp.get_clients({ bufnr = args.buf, method = "textDocument/completion" })
+    vim.o.autocomplete = #lsp == 0
+  end,
+})
 
 -- diagnostics
 -- Rounded borders on all floating windows (diagnostics, hover K, signature help)
