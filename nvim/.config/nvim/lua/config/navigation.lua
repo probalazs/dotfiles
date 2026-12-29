@@ -47,7 +47,13 @@ vim.pack.add({
 })
 
 local fzf = require("fzf-lua")
-fzf.setup({})
+fzf.setup({
+  grep = {
+    -- fzf-lua's default rg options, plus --hidden (but never inside .git)
+    rg_opts = "--hidden --glob=!.git --column --line-number --no-heading"
+        .. " --color=always --smart-case --max-columns=4096 -e",
+  },
+})
 fzf.register_ui_select() -- use fzf for any "pick one" menu (e.g. LSP code actions later)
 
 map("n", "<leader><leader>", function()
