@@ -49,9 +49,6 @@ vim.cmd.colorscheme("retrobox")
 
 -- Keymaps ---------------------------------------------------------------------
 
--- Update plugins
-map("n", "<leader>pu", function() vim.pack.update() end, { desc = "Update plugins" })
-
 -- Esc in normal mode also clears search highlighting
 map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
 
