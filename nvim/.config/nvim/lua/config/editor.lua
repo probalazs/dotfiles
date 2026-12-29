@@ -172,7 +172,7 @@ require("guess-indent").setup({})
 
 -- Neovide (GUI) settings; ignored in terminal Neovim
 if vim.g.neovide then
-  vim.o.guifont = "JetBrains Mono:h14"
+  vim.o.guifont = "JetBrainsMono Nerd Font:h14"
   vim.g.neovide_input_macos_option_key_is_meta = "only_left" -- left Option = Alt
   vim.g.neovide_theme = "dark"
   -- No animations

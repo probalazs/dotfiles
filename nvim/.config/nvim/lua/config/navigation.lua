@@ -65,20 +65,18 @@ map("n", "<leader>h", fzf.help_tags, { desc = "Search help" })
 map("n", "<leader>k", fzf.keymaps, { desc = "Search keymaps" })
 map("n", "<leader>r", fzf.resume, { desc = "Resume last picker" })
 
--- File explorer (oil) ---------------------------------------------------------
+-- File explorer (sidebar) ---------------------------------------------------------
 
+-- File tree (sidebar)
 vim.pack.add({
-  "https://github.com/stevearc/oil.nvim",
+  "https://github.com/nvim-tree/nvim-tree.lua",
 })
 
-require("oil").setup({
-  default_file_explorer = true, -- `nvim .` and `:e dir/` open oil
-  delete_to_trash = true,       -- deletes go to the macOS Trash
-  view_options = { show_hidden = true },
-  keymaps = {
-    ["<C-h>"] = false, -- keep your window navigation
-    ["<C-l>"] = false,
-  },
+require("nvim-tree").setup({
+  view = { width = 35 },
+  update_focused_file = { enable = true }, -- highlight the current file in the tree
+  renderer = { group_empty = true }        -- show src/main/java as one line
 })
 
-map("n", "-", "<cmd>Oil<CR>", { desc = "Open parent directory" })
+map("n", "<leader>e", "<cmd>NvimTreeToggle<CR>", { desc = "File tree" })
+map("n", "<leader>E", "<cmd>NvimTreeFindFile<CR>", { desc = "Show current file in tree" })

@@ -47,6 +47,7 @@ brew "xh"
 brew "neovim"
 cask "neovide-app"
 cask "font-jetbrains-mono"
+cask "font-jetbrains-mono-nerd-font"
 # AST
 brew "tree-sitter-cli"
 # C/C++ development packages
